@@ -50,7 +50,10 @@ const PROJECTS = [
       "Machine learning and deep learning pipelines that classify activity from ECG signals, with automated preprocessing, feature engineering and evaluation.",
     metrics: [{ value: "5", label: "activities classified" }, { value: "2", label: "model approaches" }],
     stack: ["TensorFlow", "Keras", "MobileNetV2", "Random Forest", "NeuroKit2"],
-    links: [{ label: "Source code", url: "https://github.com/anshif20022kt/Deep-Learning-Capstone_project" }]
+    links: [
+      { label: "Live demo", url: "https://ecg-human-activity-classification-gtj9h7vde7cfwwc7xxj2dt.streamlit.app" },
+      { label: "Source code", url: "https://github.com/anshif20022kt/ECG-Human-Activity-Classification" }
+    ]
   },
   {
     id: "sentiment",

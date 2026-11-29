@@ -145,16 +145,40 @@ function hydrateIcons() {
   });
 }
 
+var WEB3FORMS_KEY = "YOUR_ACCESS_KEY";
+
 function setupContactForm() {
   var form = document.getElementById("contact-form");
   if (!form) return;
+  var status = form.querySelector(".form-status"), btn = form.querySelector("button[type=submit]");
+  function say(text, cls) { status.textContent = text; status.className = "form-status " + (cls || ""); }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!form.reportValidity()) return;
     var name = form.elements.name.value.trim(), email = form.elements.email.value.trim(), msg = form.elements.message.value.trim();
-    var subject = "Portfolio enquiry from " + name;
-    var body = msg + "\n\n" + name + "\n" + email;
-    window.location.href = "mailto:" + form.dataset.to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    if (form.elements.botcheck.checked) return;
+    if (!WEB3FORMS_KEY || WEB3FORMS_KEY.indexOf("YOUR_") === 0) {
+      /* No access key yet: fall back to opening an email draft */
+      window.location.href = "mailto:" + form.dataset.to + "?subject=" + encodeURIComponent("Portfolio enquiry from " + name) + "&body=" + encodeURIComponent(msg + "\n\n" + name + "\n" + email);
+      return;
+    }
+    btn.disabled = true;
+    say("Sending...", "");
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: "Portfolio enquiry from " + name, from_name: "Portfolio website", name: name, email: email, message: msg, botcheck: "" })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.success) throw new Error(j.message || "failed");
+        form.reset();
+        say("Thank you. Your message was sent and I will reply to " + email + " soon.", "ok");
+      })
+      .catch(function () {
+        say("Sorry, the message could not be sent. Please email me directly at " + form.dataset.to + ".", "err");
+      })
+      .then(function () { btn.disabled = false; });
   });
 }
 
