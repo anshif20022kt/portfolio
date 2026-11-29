@@ -145,7 +145,7 @@ function hydrateIcons() {
   });
 }
 
-var WEB3FORMS_KEY = "YOUR_ACCESS_KEY";
+var WEB3FORMS_KEY = "d43a9ef9-162a-4d3d-bc76-1468d86347b7";
 
 function setupContactForm() {
   var form = document.getElementById("contact-form");
