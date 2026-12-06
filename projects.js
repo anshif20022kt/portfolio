@@ -1,6 +1,21 @@
 /* EDIT THIS FILE to change your projects. Order here = order on the site. */
 const PROJECTS = [
   {
+    id: "mobilityos",
+    flagship: true,
+    type: "Enterprise full-stack platform with AI",
+    title: "MOBILITYOS UAE",
+    description:
+      "A multi-company, multi-branch platform for UAE mobility groups covering fleet, rentals, CRM, finance, HR, document OCR and n8n automation. It includes 6 AI agents, 3 ML models, an Arabic/English interface and role-based security checked with 227 audit probes.",
+    metrics: [],
+    stack: ["FastAPI", "React", "TypeScript", "PostgreSQL", "LangGraph", "scikit-learn", "Docker"],
+    note: "Hosted on free tiers, so the first load can take up to a minute.",
+    links: [
+      { label: "Live demo", url: "https://mobilityos-uae.anshif.workers.dev" },
+      { label: "Source code", url: "https://github.com/anshif20022kt/mobilityos-uae" }
+    ]
+  },
+  {
     id: "gulfpharmaos",
     flagship: true,
     type: "Full-stack app with machine learning",

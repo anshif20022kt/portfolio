@@ -168,5 +168,92 @@
     return svg(s);
   }
 
-  window.VISUALS = { gulfpharmaos: gulf(), nexusai: nexus(), saasp: saasp(), sentiment: sentiment(), ecg: ecg(), noise: noise() };
+  /* MOBILITYOS UAE: rental and service hub. An Emirati customer walks into the showroom, CRM opens his profile, the AI agent verifies his documents, the key is handed over, the n8n workflow runs, ERP issues the invoice and the car is released. */
+  function mobility() {
+    var s = bg("mbBg", "#0a1124", "#1a2347"), i, T = "12s";
+    function f(n) { return n.toFixed(1); }
+    function chip(cx, y, label, color, k, ty) {
+      var cw = Math.round(label.replace(/&#\d+;/g, "x").length * 4.9 + 28), x0 = cx - cw / 2, kk = 'keyTimes="' + k + '"';
+      return '<g opacity="0">' + anim("opacity", "0;0;1;1;0;0", T, kk) +
+        '<animateTransform attributeName="transform" type="translate" values="0 6;0 6;0 0;0 0;0 -5;0 -5" dur="' + T + '" repeatCount="indefinite" ' + kk + "/>" +
+        '<line x1="' + cx + '" y1="' + (y + 16) + '" x2="' + cx + '" y2="' + ty + '" stroke="' + color + '" stroke-opacity=".4" stroke-dasharray="2 3"/>' +
+        '<rect x="' + f(x0) + '" y="' + y + '" width="' + cw + '" height="16" rx="8" fill="#0b1a30" stroke="' + color + '" stroke-opacity=".9"/>' +
+        '<circle cx="' + f(x0 + 10) + '" cy="' + (y + 8) + '" r="3" fill="' + color + '"/>' +
+        text(f(x0 + 18), y + 11.5, label, "#e8f0ff", 9) + "</g>";
+    }
+    /* showroom wall, spotlight, floor */
+    s += '<rect x="0" y="40" width="400" height="136" fill="#0c1530"/>';
+    s += '<polygon points="165,40 235,40 275,176 125,176" fill="#ffd479" opacity=".07"/>';
+    s += '<rect x="0" y="176" width="400" height="44" fill="#111c3b"/><line x1="0" y1="176" x2="400" y2="176" stroke="#2a3d6b"/>';
+    for (i = 1; i < 4; i++) s += '<line x1="0" y1="' + (176 + i * 11) + '" x2="400" y2="' + (176 + i * 11) + '" stroke="#fff" stroke-opacity=".05"/>';
+    /* n8n workflow bar */
+    s += '<rect x="14" y="6" width="372" height="28" rx="14" fill="#0b1a30" stroke="#2a3d6b"/>' + text(30, 23, "n8n", "#ff6b2c", 9);
+    var nodes = [["Webhook", 66], ["OCR", 146], ["Approval", 226], ["Odoo ERP", 306]];
+    for (i = 0; i < 4; i++) {
+      s += '<rect x="' + nodes[i][1] + '" y="11" width="62" height="18" rx="9" fill="#14274d" stroke="#4fd1c5" stroke-opacity=".7"/>' +
+        text(nodes[i][1] + 31, 23, nodes[i][0], "#e8f0ff", 8, "middle");
+      if (i < 3) s += '<line x1="' + (nodes[i][1] + 62) + '" y1="20" x2="' + nodes[i + 1][1] + '" y2="20" stroke="#4fd1c5" stroke-opacity=".5"/>';
+    }
+    s += '<circle r="2.6" fill="#ff6b2c"><animateMotion dur="4s" repeatCount="indefinite" path="M60 20 L372 20"/>' + anim("opacity", "0;1;1;0", "4s") + "</circle>";
+    /* sign and key rack */
+    s += '<rect x="140" y="48" width="120" height="16" rx="4" fill="#14274d" stroke="#ff6b2c" stroke-opacity=".7"/>' + text(200, 59.5, "RENT &#183; SERVICE &#183; FLEET", "#ffb48a", 7.5, "middle");
+    s += '<rect x="20" y="62" width="76" height="50" rx="6" fill="#101c3d" stroke="#2a3d6b"/>' + text(58, 74, "KEYS", "#6f84ad", 7, "middle");
+    for (i = 0; i < 5; i++) {
+      s += "<g" + (i === 4 ? ' opacity="1"' : "") + ">" + (i === 4 ? anim("opacity", "1;1;0;0;1;1", T, 'keyTimes="0;.46;.5;.92;.96;1"') : "") +
+        '<circle cx="' + (32 + i * 15) + '" cy="86" r="3.2" fill="none" stroke="#ffd479" stroke-width="1.3"/><line x1="' + (32 + i * 15) + '" y1="89" x2="' + (32 + i * 15) + '" y2="102" stroke="#ffd479" stroke-width="1.3"/></g>';
+    }
+    /* staff member and monitor behind the desk */
+    s += '<rect x="193" y="122" width="18" height="18" rx="5" fill="#1c3a5e"/><line x1="202" y1="123" x2="202" y2="138" stroke="#4fd1c5" stroke-width="1.5"/>';
+    s += '<circle cx="202" cy="115" r="6.5" fill="#c99467"/><path d="M195.5 114 Q196 107 202 107 Q208 107 208.5 114 Q205 111 202 111 Q199 111 195.5 114Z" fill="#1a1020"/>';
+    s += '<path d="M196 116 Q194 121 198 122" fill="none" stroke="#4fd1c5" stroke-width="1.2"/>';
+    s += '<rect x="126" y="112" width="40" height="26" rx="3" fill="#0b1a30" stroke="#4fd1c5"/>';
+    for (i = 0; i < 3; i++) s += '<rect x="132" y="' + (118 + i * 6) + '" width="14" height="3" rx="1.5" fill="#4fd1c5" fill-opacity=".6">' + anim("width", "10;26;14;10", "3s", 'begin="-' + (i * 0.7).toFixed(1) + 's"') + "</rect>";
+    s += '<path d="M152 130 L156 134 L162 124" fill="none" stroke="#4fd1c5" stroke-width="2" opacity="0">' + anim("opacity", "0;0;1;1;0;0", T, 'keyTimes="0;.44;.46;.9;.93;1"') + "</path>";
+    /* rental desk */
+    s += '<rect x="118" y="138" width="116" height="38" rx="4" fill="#16254d" stroke="#2a3d6b"/><rect x="118" y="138" width="116" height="5" rx="2" fill="#24407a"/>';
+    s += text(176, 164, "RENTAL DESK", "#6f84ad", 8, "middle");
+    /* AI agent robot */
+    s += '<ellipse cx="258" cy="200" rx="13" ry="2.6" fill="#000" opacity=".3"/>';
+    s += '<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3s" repeatCount="indefinite"/>' +
+      '<circle cx="258" cy="122" r="22" fill="none" stroke="#4fd1c5" stroke-width="1.2" opacity="0">' + anim("opacity", "0;0;.8;.8;0;0", T, 'keyTimes="0;.27;.30;.40;.44;1"') + anim("r", "18;26;18", "1.4s") + "</circle>" +
+      '<line x1="249" y1="134" x2="243" y2="141" stroke="#4fd1c5" stroke-width="1.4"/><line x1="267" y1="134" x2="273" y2="139" stroke="#4fd1c5" stroke-width="1.4"/>' +
+      '<rect x="249" y="130" width="18" height="14" rx="4" fill="#1a2b57" stroke="#4fd1c5"/>' + text(258, 140.5, "AI", "#4fd1c5", 7, "middle") +
+      '<rect x="247" y="108" width="22" height="16" rx="5" fill="#14274d" stroke="#4fd1c5"/>' +
+      '<circle cx="254" cy="116" r="2" fill="#4fd1c5">' + anim("r", "2;2;.4;2;2", "4s", 'keyTimes="0;.45;.5;.55;1"') + "</circle>" +
+      '<circle cx="262" cy="116" r="2" fill="#4fd1c5">' + anim("r", "2;2;.4;2;2", "4s", 'keyTimes="0;.45;.5;.55;1"') + "</circle>" +
+      '<line x1="258" y1="108" x2="258" y2="101" stroke="#4fd1c5"/><circle cx="258" cy="99" r="2.4" fill="#ff6b2c">' + anim("opacity", ".4;1;.4", "1.2s") + "</circle></g>";
+    /* parked SUV in its bay, front facing the showroom */
+    s += '<line x1="292" y1="182" x2="284" y2="218" stroke="#fff" stroke-opacity=".22"/><line x1="384" y1="182" x2="392" y2="218" stroke="#fff" stroke-opacity=".22"/>';
+    s += '<g transform="translate(370 8) scale(-1 1)"><ellipse cx="35" cy="198" rx="38" ry="3" fill="#000" opacity=".35"/>';
+    s += '<polygon points="70,176 112,166 112,190 70,181" fill="#ffe9b0" opacity="0">' + anim("opacity", "0;0;.5;0;.5;0;0", T, 'keyTimes="0;.76;.79;.82;.85;.88;1"') + "</polygon>";
+    s += '<path d="M0 188 L0 178 Q0 174 5 173 L16 172 L22 162 Q24 160 28 160 L52 160 Q56 160 58 163 L64 172 L68 174 Q70 175 70 179 L70 188 Z" fill="#ff6b2c"/>';
+    s += '<path d="M22 171 L26.5 163 L41 163 L41 171 Z" fill="#0b1a30" opacity=".9"/><path d="M44 163 L52 163 Q54.5 163 56 165.5 L60.5 171 L44 171 Z" fill="#0b1a30" opacity=".9"/>';
+    s += '<line x1="42.5" y1="163" x2="42.5" y2="187" stroke="#c4501b"/><line x1="26" y1="158.5" x2="54" y2="158.5" stroke="#9fb0cf" stroke-width="1.2"/>';
+    s += '<circle cx="14" cy="189" r="8" fill="#0a1020"/><circle cx="56" cy="189" r="8" fill="#0a1020"/><circle cx="14" cy="189" r="4" fill="none" stroke="#9fb0cf"/><circle cx="56" cy="189" r="4" fill="none" stroke="#9fb0cf"/>';
+    s += '<rect x="67.5" y="175" width="3" height="3.5" rx="1" fill="#ffe9b0">' + anim("opacity", ".5;.5;1;.5;1;.5;.5", T, 'keyTimes="0;.76;.79;.82;.85;.88;1"') + '</rect><rect x="0" y="175" width="2.5" height="4" rx="1" fill="#ff3b3b"/></g>';
+    /* Emirati customer in kandura and ghutra */
+    s += '<g transform="translate(112 0)"><g opacity="1">' + anim("opacity", "1;1;0;0", T, 'keyTimes="0;.90;.93;1"') +
+      '<animateTransform attributeName="transform" type="translate" values="-150 0;0 0;0 0;178 0;178 0;-150 0" keyTimes="0;.14;.58;.76;.93;1" dur="' + T + '" repeatCount="indefinite"/>' +
+      '<ellipse cx="0" cy="205" rx="11" ry="2.4" fill="#000" opacity=".3"/>' +
+      '<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.2;0 0" dur="1s" repeatCount="indefinite"/>' +
+      '<path d="M-8 168 Q0 164 8 168 L11 203 L-11 203 Z" fill="#f3f6ff" stroke="#cfd8f0" stroke-width=".6"/>' +
+      '<ellipse cx="-4" cy="204.5" rx="3.2" ry="1.6" fill="#222"/><ellipse cx="4" cy="204.5" rx="3.2" ry="1.6" fill="#222"/>' +
+      '<path d="M-8.5 160 Q-9.5 147 0 147 Q9.5 147 8.5 160 L9 168 Q0 165 -9 168 Z" fill="#f7f9ff" stroke="#cfd8f0" stroke-width=".6"/>' +
+      '<circle cx="0" cy="159" r="4.8" fill="#d9a77c"/><ellipse cx="0" cy="149.5" rx="8" ry="2" fill="none" stroke="#15151a" stroke-width="1.4"/></g></g></g>';
+    /* key travelling from desk to customer */
+    s += '<g opacity="0">' + anim("opacity", "0;0;1;1;0;0", T, 'keyTimes="0;.44;.46;.54;.56;1"') +
+      '<circle r="3.4" fill="none" stroke="#ffd479" stroke-width="1.6"/><line x1="3.4" y1="0" x2="10" y2="0" stroke="#ffd479" stroke-width="1.6"/><line x1="8" y1="0" x2="8" y2="3" stroke="#ffd479" stroke-width="1.4"/>' +
+      '<animateMotion dur="' + T + '" repeatCount="indefinite" path="M196 128 Q150 140 118 168" keyPoints="0;0;1;1" keyTimes="0;.46;.54;1" calcMode="linear"/></g>';
+    /* footer labels */
+    s += text(14, 216, "UAE RENTAL &amp; SERVICE HUB", "#6f84ad", 8) + text(386, 216, "CRM &#183; ERP &#183; AI &#183; n8n", "#6f84ad", 8, "end");
+    /* story chips */
+    s += chip(110, 88, "CRM &#183; Customer 360 opened", "#4fd1c5", "0;.15;.19;.31;.35;1", 146);
+    s += chip(292, 76, "AI agent &#183; ID &amp; licence verified", "#ffb86b", "0;.27;.31;.40;.44;1", 97);
+    s += chip(176, 88, "Rental contract signed", "#4fd1c5", "0;.42;.46;.54;.58;1", 110);
+    s += chip(288, 76, "ERP &#183; Invoice AED 1,396.5 + 5% VAT", "#9fb8ff", "0;.58;.62;.72;.76;1", 97);
+    s += chip(310, 146, "Car released &#183; tracking on", "#4fd1c5", "0;.78;.82;.92;.95;1", 170);
+    return svg(s);
+  }
+
+  window.VISUALS = { mobilityos: mobility(), gulfpharmaos: gulf(), nexusai: nexus(), saasp: saasp(), sentiment: sentiment(), ecg: ecg(), noise: noise() };
 })();
