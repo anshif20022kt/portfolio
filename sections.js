@@ -145,40 +145,82 @@ function hydrateIcons() {
   });
 }
 
-var WEB3FORMS_KEY = "d43a9ef9-162a-4d3d-bc76-1468d86347b7";
-
 function setupContactForm() {
   var form = document.getElementById("contact-form");
   if (!form) return;
-  var status = form.querySelector(".form-status"), btn = form.querySelector("button[type=submit]");
-  function say(text, cls) { status.textContent = text; status.className = "form-status " + (cls || ""); }
+  var status = form.querySelector(".form-status");
+  var btn = form.querySelector("button[type=submit]");
+  var defaultBtnHtml = btn.innerHTML;
+  var recipient = form.dataset.to || "muhammedanshifayyob@gmail.com";
+
+  function say(text, cls) {
+    status.textContent = text;
+    status.className = "form-status " + (cls || "");
+  }
+
+  function setError() {
+    status.className = "form-status err";
+    status.textContent = "Could not send message right now. Please email me directly at ";
+    var link = document.createElement("a");
+    link.href = "mailto:" + recipient;
+    link.textContent = recipient;
+    link.style.color = "inherit";
+    link.style.textDecoration = "underline";
+    status.appendChild(link);
+    status.appendChild(document.createTextNode("."));
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (form.elements._honey && form.elements._honey.value) return;
     if (!form.reportValidity()) return;
-    var name = form.elements.name.value.trim(), email = form.elements.email.value.trim(), msg = form.elements.message.value.trim();
-    if (form.elements.botcheck.checked) return;
-    if (!WEB3FORMS_KEY || WEB3FORMS_KEY.indexOf("YOUR_") === 0) {
-      /* No access key yet: fall back to opening an email draft */
-      window.location.href = "mailto:" + form.dataset.to + "?subject=" + encodeURIComponent("Portfolio enquiry from " + name) + "&body=" + encodeURIComponent(msg + "\n\n" + name + "\n" + email);
+
+    var name = form.elements.name.value.trim();
+    var email = form.elements.email.value.trim();
+    var message = form.elements.message.value.trim();
+    if (!name || !email || !message) {
+      say("Please fill out your name, email, and message.", "err");
       return;
     }
+
     btn.disabled = true;
+    btn.textContent = "Sending...";
     say("Sending...", "");
-    fetch("https://api.web3forms.com/submit", {
+
+    fetch("https://formsubmit.co/ajax/" + recipient, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: "Portfolio enquiry from " + name, from_name: "Portfolio website", name: name, email: email, message: msg, botcheck: "" })
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        message: message,
+        _subject: "New portfolio message from " + name,
+        _template: "table",
+        _captcha: "false",
+        _honey: ""
+      })
     })
-      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
       .then(function (j) {
-        if (!j.success) throw new Error(j.message || "failed");
+        if (j && (j.success === false || j.success === "false")) {
+          throw new Error(j.message || "failed");
+        }
         form.reset();
-        say("Thank you. Your message was sent and I will reply to " + email + " soon.", "ok");
+        say("Message sent. I'll get back to you soon.", "ok");
       })
       .catch(function () {
-        say("Sorry, the message could not be sent. Please email me directly at " + form.dataset.to + ".", "err");
+        setError();
       })
-      .then(function () { btn.disabled = false; });
+      .then(function () {
+        btn.disabled = false;
+        btn.innerHTML = defaultBtnHtml;
+      });
   });
 }
 

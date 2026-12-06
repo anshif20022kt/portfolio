@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <canvas id="bg-fx" aria-hidden="true"></canvas>
   <a class="skip" href="#projects">Skip to projects</a>
 
   <header class="nav">
@@ -40,6 +41,14 @@
         <div class="hero-actions">
           <a class="btn primary" href="#projects">See my projects</a>
           <a class="btn" href="assets/Anshif-KT-Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+        </div>
+        <div class="hero-socials" aria-label="Social profiles">
+          <a class="social-icon-btn" href="https://www.linkedin.com/in/muhammedanshifkt/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a class="social-icon-btn" href="https://github.com/anshif20022kt" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>
+          </a>
         </div>
         <p class="hero-meta">Based in Sharjah, UAE. Open to Junior AI Engineer, Machine Learning Engineer, Data Analyst and AI Analyst roles.</p>
       </div>
@@ -101,27 +110,57 @@
       <div class="sec-head"><p class="sec-eyebrow"><span>07</span>Get in touch</p><h2>Let's connect</h2></div>
       <div class="contact-grid">
         <div class="contact-copy">
-          <p>Based in Sharjah, UAE, I am open to Junior AI Engineer, Machine Learning Engineer, Data Analyst and AI Analyst roles. If you are hiring or would like to connect, I would love to hear from you.</p>
-          <ul class="contact-list">
-            <li><span class="ico" data-ico="mail"></span><div><small>Email</small><a href="mailto:muhammedanshifayyob@gmail.com">muhammedanshifayyob@gmail.com</a></div></li>
-          </ul>
-          <div class="contact-links">
-            <a href="https://github.com/anshif20022kt" target="_blank" rel="noopener"><span class="ico plain" data-ico="terminal"></span>GitHub</a>
-            <a href="https://www.linkedin.com/in/muhammed-anshif-kt-278537292" target="_blank" rel="noopener"><span class="ico plain" data-ico="briefcase"></span>LinkedIn</a>
+          <p class="contact-intro">Based in Sharjah, UAE, I am open to Junior AI Engineer, Machine Learning Engineer, Data Analyst and AI Analyst roles. If you are hiring or would like to connect, I would love to hear from you.</p>
+          <div class="contact-cards">
+            <a class="contact-info-card" href="mailto:muhammedanshifayyob@gmail.com">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg>
+              </span>
+              <span>
+                <small>Email</small>
+                <strong>muhammedanshifayyob@gmail.com</strong>
+              </span>
+            </a>
+            <a class="contact-info-card" href="tel:+971588319432">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span>
+                <small>Phone</small>
+                <strong>+971 58 831 9432</strong>
+              </span>
+            </a>
+            <div class="contact-info-card">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <span>
+                <small>Location</small>
+                <strong>Al Qasimia, Sharjah, UAE</strong>
+              </span>
+            </div>
+          </div>
+          <div class="contact-socials" aria-label="Social profiles">
+            <a class="social-icon-btn" href="https://www.linkedin.com/in/muhammedanshifkt/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a class="social-icon-btn" href="https://github.com/anshif20022kt" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>
+            </a>
           </div>
         </div>
         <form class="contact-card" id="contact-form" data-to="muhammedanshifayyob@gmail.com" novalidate>
-          <div class="card-top"><h3>Send a message</h3><span class="ico plain" data-ico="send"></span></div>
-          <label for="cf-name">Your name</label>
+          <div class="card-top"><h3>Let's connect</h3><span class="ico plain" data-ico="send"></span></div>
+          <label for="cf-name">Name</label>
           <input id="cf-name" name="name" type="text" placeholder="How should I address you?" autocomplete="name" required>
-          <label for="cf-email">Email address</label>
+          <label for="cf-email">Email</label>
           <input id="cf-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
-          <label for="cf-msg">Your message</label>
+          <label for="cf-msg">Message</label>
           <textarea id="cf-msg" name="message" rows="4" placeholder="Tell me a little about the opportunity..." required></textarea>
-          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
-          <button class="btn primary" type="submit">Let's connect <span class="ico plain" data-ico="arrow"></span></button>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <button class="btn primary" type="submit">Send message <span class="ico plain" data-ico="arrow"></span></button>
           <p class="form-status" role="status" aria-live="polite"></p>
-          <p class="fine">Your message goes straight to my inbox.</p>
+          <p class="fine">Direct inbox delivery, or reach me at <a href="mailto:muhammedanshifayyob@gmail.com">muhammedanshifayyob@gmail.com</a>.</p>
         </form>
       </div>
     </section>
@@ -129,14 +168,16 @@
 
   <footer class="footer">
     <span>&copy; <span id="year"></span> Muhammed Anshif KT</span>
-    <a href="#top">Back to top</a>
+    <a href="#top">Back to top <span class="top-arrow" aria-hidden="true">&#8593;</span></a>
   </footer>
 
+  <script src="bg.js"></script>
   <script src="scenes.js"></script>
   <script src="projects.js"></script>
   <script src="script.js"></script>
   <script src="sections.js"></script>
   <script src="motion.js"></script>
   <script src="menu.js"></script>
+  <script src="cursor.js"></script>
 </body>
 </html>
