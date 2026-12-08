@@ -31,12 +31,20 @@ const SKILL_CARDS = [
 
 const EXPERIENCE = [
   {
-    icon: "briefcase", tag: "2025 to 2026, 10-month internship", title: "Data Analyst Intern", org: "Green Worms, Kerala",
+    icon: "briefcase", tag: "Nov 2025 to Nov 2026, 12-month internship", title: "Data Analyst and AI/ML Intern", org: "Brancy Software Solution, Kerala (brancysolution.in)",
     bullets: [
-      "Built and evaluated machine learning and classification models with Scikit-Learn, TensorFlow and PyTorch.",
-      "Cleaned data and engineered features with Python, SQL, Pandas and NumPy.",
-      "Ran graph and social network analysis with NetworkX to find influential nodes.",
-      "Built dashboards with Power BI, Plotly, Matplotlib, Seaborn and Streamlit, and wrote reports and presentations to share findings."
+      "Worked on data analysis and data processing with Python.",
+      "Built and developed machine learning and AI-based solutions.",
+      "Interpreted data and created visualizations to share findings.",
+      "Contributed to technical project development and the implementation of AI/ML solutions."
+    ]
+  },
+  {
+    icon: "briefcase", tag: "Jan 2024 to Oct 2024, 10-month role", title: "Social Media Executive", org: "Green Worms, Kerala (greenworms.org)",
+    bullets: [
+      "Managed and updated the company's social media channels.",
+      "Created and scheduled content and posts.",
+      "Tracked engagement and reported on page performance."
     ]
   }
 ];
