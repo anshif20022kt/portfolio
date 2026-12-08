@@ -100,26 +100,73 @@
     ripple.addEventListener("animationend", function () { ripple.remove(); });
   });
 
-  /* 3D tilt (max 4deg) + cursor-following radial glow on cards */
-  if (finePointer) {
-    document.querySelectorAll(".project, .card, .contact-card, a.contact-info-card").forEach(function (card) {
-      card.addEventListener("mousemove", function (e) {
-        if (reduceQuery.matches || card.classList.contains("reveal")) return;
-        var rect = card.getBoundingClientRect();
-        var px = (e.clientX - rect.left) / rect.width;
-        var py = (e.clientY - rect.top) / rect.height;
-        var rx = (0.5 - py) * 7; /* clamped well within +/-4deg */
-        var ry = (px - 0.5) * 7;
-        rx = Math.max(-4, Math.min(4, rx));
-        ry = Math.max(-4, Math.min(4, ry));
-        card.style.setProperty("--glow-x", (px * 100).toFixed(1) + "%");
-        card.style.setProperty("--glow-y", (py * 100).toFixed(1) + "%");
-        card.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translateY(-3px)";
-      }, { passive: true });
+  /* Card hover glow + conditional 3D tilt (rAF-throttled on hovered card only; no tilt on large project/experience cards) */
+  if (finePointer && !window.__LOW_PERF) {
+    var hoveredCard = null;
+    var cachedRect = null;
+    var moveRaf = null;
+    var lastX = 0;
+    var lastY = 0;
 
-      card.addEventListener("mouseleave", function () {
-        card.style.transform = "";
+    var canTilt = function (card) {
+      return !card.classList.contains("project") && !card.closest("#exp-list");
+    };
+
+    var applyCardHover = function () {
+      moveRaf = null;
+      if (!hoveredCard || !cachedRect || hoveredCard.classList.contains("reveal")) return;
+      var px = Math.max(0, Math.min(1, (lastX - cachedRect.left) / (cachedRect.width || 1)));
+      var py = Math.max(0, Math.min(1, (lastY - cachedRect.top) / (cachedRect.height || 1)));
+      hoveredCard.style.setProperty("--glow-x", (px * 100).toFixed(1) + "%");
+      hoveredCard.style.setProperty("--glow-y", (py * 100).toFixed(1) + "%");
+
+      if (!reduceQuery.matches && !window.__LOW_PERF && canTilt(hoveredCard)) {
+        var rx = Math.max(-4, Math.min(4, (0.5 - py) * 7));
+        var ry = Math.max(-4, Math.min(4, (px - 0.5) * 7));
+        hoveredCard.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translateY(-3px)";
+      }
+    };
+
+    var onCardMove = function (e) {
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (moveRaf === null) moveRaf = window.requestAnimationFrame(applyCardHover);
+    };
+
+    var resetHoveredCard = function () {
+      if (moveRaf !== null) {
+        window.cancelAnimationFrame(moveRaf);
+        moveRaf = null;
+      }
+      if (!hoveredCard) return;
+      hoveredCard.removeEventListener("pointermove", onCardMove);
+      hoveredCard.style.transform = "";
+      hoveredCard.style.willChange = "";
+      hoveredCard = null;
+      cachedRect = null;
+    };
+
+    document.querySelectorAll(".project, .card, .contact-card, a.contact-info-card").forEach(function (card) {
+      card.addEventListener("pointerenter", function () {
+        if (window.__LOW_PERF) return;
+        if (hoveredCard && hoveredCard !== card) resetHoveredCard();
+        hoveredCard = card;
+        cachedRect = card.getBoundingClientRect();
+        card.style.willChange = "transform";
+        card.addEventListener("pointermove", onCardMove, { passive: true });
+      });
+
+      card.addEventListener("pointerleave", function () {
+        if (hoveredCard === card) {
+          resetHoveredCard();
+        } else {
+          card.removeEventListener("pointermove", onCardMove);
+          card.style.transform = "";
+          card.style.willChange = "";
+        }
       });
     });
+
+    window.addEventListener("perf:low", resetHoveredCard);
   }
 })();
